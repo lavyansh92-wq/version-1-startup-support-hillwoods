@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hillwoods Student Innovation & Startup Ecosystem</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EDEEE6;
+  --paper-dim:#E2E4D9;
+  --card:#FBFBF7;
+  --ink:#14171A;
+  --ink-soft:#565C60;
+  --ink-faint:#8A9088;
+  --blueprint:#2451FF;
+  --blueprint-deep:#173AC2;
+  --blueprint-wash:rgba(36,81,255,0.08);
+  --amber:#E58C1F;
+  --amber-wash:rgba(229,140,31,0.12);
+  --circuit:#1B8F5C;
+  --circuit-wash:rgba(27,143,92,0.12);
+  --line:#C7CBBD;
+  --line-soft:#D8DBCF;
+  --font-display:'Space Grotesk', sans-serif;
+  --font-body:'Inter', sans-serif;
+  --font-mono:'JetBrains Mono', monospace;
+  --radius:2px;
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+}
+
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--font-body);
+  -webkit-font-smoothing:antialiased;
+  line-height:1.5;
+}
+
+a{color:inherit;}
+button{font-family:inherit;}
+
+::selection{background:var(--blueprint); color:#fff;}
+
+:focus-visible{
+  outline:2px solid var(--blueprint);
+  outline-offset:3px;
+}
+
+/* ---------- blueprint grid texture ---------- */
+.grid-field{
+  position:absolute; inset:0;
+  background-image:
+    linear-gradient(var(--line-soft) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+  background-size:44px 44px;
+  opacity:0.55;
+  pointer-events:none;
+}
+
+.tick-corners{position:relative;}
+.tick-corners::before,.tick-corners::after{
+  content:"";
+  position:absolute;
+  width:9px; height:9px;
+  border-color:var(--ink-faint);
+  border-style:solid;
+  border-width:0;
+  pointer-events:none;
+}
+.tick-corners::before{top:-1px; left:-1px; border-top-width:2px; border-left-width:2px;}
+.tick-corners::after{bottom:-1px; right:-1px; border-bottom-width:2px; border-right-width:2px;}
+
+/* ---------- layout helpers ---------- */
+.wrap{max-width:1180px; margin:0 auto; padding:0 28px;}
+.eyebrow{
+  font-family:var(--font-mono);
+  font-size:12px;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:var(--blueprint);
+  display:flex; align-items:center; gap:8px;
+}
+.eyebrow::before{content:""; width:16px; height:1px; background:var(--blueprint);}
+
+h1,h2,h3,h4{font-family:var(--font-display); margin:0; letter-spacing:-0.01em;}
+
+.btn{
+  font-family:var(--font-mono);
+  font-size:13px;
+  letter-spacing:0.04em;
+  text-transform:uppercase;
+  padding:13px 22px;
+  border-radius:var(--radius);
+  border:1.5px solid var(--ink);
+  background:transparent;
+  color:var(--ink);
+  cursor:pointer;
+  transition:background 0.15s ease, color 0.15s ease, border-color .15s ease, transform .1s ease;
+  display:inline-flex; align-items:center; gap:8px;
+}
+.btn:hover{transform:translateY(-1px);}
+.btn.primary{background:var(--ink); color:var(--paper); border-color:var(--ink);}
+.btn.primary:hover{background:var(--blueprint-deep); border-color:var(--blueprint-deep);}
+.btn.accent{background:var(--blueprint); color:#fff; border-color:var(--blueprint);}
+.btn.accent:hover{background:var(--blueprint-deep); border-color:var(--blueprint-deep);}
+.btn.ghost{border-color:var(--line);}
+.btn.ghost:hover{border-color:var(--ink);}
+.btn:active{transform:translateY(0);}
+
+/* ---------- nav ---------- */
+header.site-nav{
+  position:sticky; top:0; z-index:60;
+  background:rgba(237,238,230,0.92);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{
+  max-width:1180px; margin:0 auto; padding:0 28px;
+  display:flex; align-items:center; justify-content:space-between;
+  height:64px;
+}
+.brandmark{display:flex; flex-direction:column; line-height:1.1; cursor:pointer;}
+.brandmark .top{font-family:var(--font-mono); font-size:10px; letter-spacing:0.16em; color:var(--ink-faint);}
+.brandmark .main{font-family:var(--font-display); font-size:17px; font-weight:700; letter-spacing:-0.01em;}
+.brandmark .main span{color:var(--blueprint);}
+
+nav.primary-links{display:flex; gap:2px; align-items:center;}
+nav.primary-links a{
+  font-family:var(--font-mono); font-size:12.5px; letter-spacing:0.03em;
+  text-transform:uppercase; text-decoration:none; color:var(--ink-soft);
+  padding:8px 14px; border-radius:var(--radius); transition:color .15s ease, background .15s ease;
+}
+nav.primary-links a:hover{color:var(--ink); background:var(--paper-dim);}
+.nav-cta{display:flex; align-items:center; gap:10px;}
+.nav-cta .btn{padding:9px 16px; font-size:12px;}
+
+@media (max-width:880px){
+  nav.primary-links{display:none;}
+}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;
+  overflow:hidden;
+  padding:96px 0 76px;
+  border-bottom:1px solid var(--line);
+}
+.hero .wrap{position:relative; z-index:2;}
+.hero-kicker{margin-bottom:22px;}
+.hero h1{
+  font-size:clamp(38px, 6.4vw, 78px);
+  font-weight:700;
+  line-height:0.98;
+  max-width:15ch;
+}
+.hero h1 em{font-style:normal; color:var(--blueprint);}
+.hero-sub{
+  margin-top:24px;
+  font-size:18px;
+  color:var(--ink-soft);
+  max-width:52ch;
+}
+.hero-actions{display:flex; gap:12px; flex-wrap:wrap; margin-top:38px;}
+
+.hero-panel{
+  position:absolute; right:28px; top:96px; width:340px;
+  z-index:1;
+}
+@media (max-width:1040px){ .hero-panel{display:none;} }
+.spec-card{
+  background:var(--card);
+  border:1px solid var(--line);
+  padding:20px;
+}
+.spec-card .label{font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.1em; color:var(--ink-faint); text-transform:uppercase;}
+.spec-card .id{font-family:var(--font-mono); font-size:10.5px; color:var(--ink-faint); text-align:right;}
+.spec-row{display:flex; justify-content:space-between; margin-bottom:6px;}
+.spec-card h4{font-size:20px; margin-top:8px;}
+.spec-card p{font-size:13.5px; color:var(--ink-soft); margin:8px 0 14px;}
+.mini-rail{display:flex; align-items:center; gap:3px;}
+.mini-rail .seg{height:3px; flex:1; background:var(--line-soft);}
+.mini-rail .seg.on{background:var(--blueprint);}
+
+/* ---------- ecosystem strip ---------- */
+.eco-strip{
+  border-bottom:1px solid var(--line);
+  background:var(--paper-dim);
+}
+.eco-strip .wrap{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+}
+.eco-tile{
+  padding:20px 16px;
+  border-left:1px solid var(--line);
+  cursor:pointer;
+  transition:background .15s ease;
+}
+.eco-strip .wrap .eco-tile:first-child{border-left:none;}
+.eco-tile:hover{background:rgba(36,81,255,0.06);}
+.eco-tile .num{font-family:var(--font-mono); font-size:11px; color:var(--blueprint);}
+.eco-tile .name{font-family:var(--font-display); font-weight:600; font-size:15px; margin-top:6px;}
+.eco-tile .desc{font-size:12px; color:var(--ink-soft); margin-top:4px;}
+@media (max-width:880px){
+  .eco-strip .wrap{grid-template-columns:repeat(2,1fr);}
+  .eco-tile:nth-child(odd){border-left:none;}
+}
+
+/* ---------- section shell ---------- */
+section.block{padding:80px 0;}
+.block-head{display:flex; justify-content:space-between; align-items:flex-end; gap:24px; margin-bottom:36px; flex-wrap:wrap;}
+.block-head h2{font-size:clamp(26px,3.4vw,38px);}
+.block-head .sub{color:var(--ink-soft); font-size:15px; max-width:52ch; margin-top:10px;}
+
+/* ---------- discovery / filters ---------- */
+.filter-bar{
+  display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+  padding:16px; margin-bottom:28px;
+  background:var(--card); border:1px solid var(--line);
+}
+.filter-group{display:flex; flex-direction:column; gap:4px;}
+.filter-group label{font-family:var(--font-mono); font-size:10px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-faint);}
+.filter-group select, .filter-group input[type=text]{
+  font-family:var(--font-body); font-size:13.5px;
+  border:1px solid var(--line); background:#fff;
+  padding:8px 10px; min-width:150px; color:var(--ink);
+}
+.filter-count{
+  margin-left:auto; font-family:var(--font-mono); font-size:12px; color:var(--ink-soft);
+}
+.filter-reset{
+  font-family:var(--font-mono); font-size:12px; color:var(--blueprint); background:none; border:none; cursor:pointer; text-decoration:underline;
+}
+
+/* ---------- project grid ---------- */
+.build-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+@media (max-width:920px){ .build-grid{grid-template-columns:repeat(2,1fr);} }
+@media (max-width:620px){ .build-grid{grid-template-columns:1fr;} }
+
+.project-card{
+  background:var(--card);
+  border:1px solid var(--line);
+  padding:20px;
+  cursor:pointer;
+  display:flex; flex-direction:column;
+  transition:border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+  position:relative;
+}
+.project-card:hover{border-color:var(--ink); transform:translateY(-3px); box-shadow:0 10px 22px rgba(20,23,26,0.08);}
+.project-card .top-row{display:flex; justify-content:space-between; align-items:flex-start;}
+.project-card .cat-tag{
+  font-family:var(--font-mono); font-size:10px; letter-spacing:0.08em; text-transform:uppercase;
+  color:var(--blueprint); border:1px solid var(--blueprint); padding:3px 7px;
+}
+.project-card .pid{font-family:var(--font-mono); font-size:10px; color:var(--ink-faint);}
+.project-card h3{font-size:21px; margin-top:14px;}
+.project-card .type{font-size:12.5px; color:var(--ink-faint); margin-top:2px; font-family:var(--font-mono);}
+.project-card .tagline{font-size:13.5px; color:var(--ink-soft); margin-top:12px; flex:1;}
+.project-card .stage-line{
+  margin-top:16px; padding-top:14px; border-top:1px solid var(--line-soft);
+  display:flex; justify-content:space-between; align-items:center;
+}
+.stage-pill{
+  font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.05em; text-transform:uppercase;
+  padding:4px 8px; background:var(--amber-wash); color:#8a5610; border:1px solid var(--amber);
+}
+.stage-pill.stage-showcase, .stage-pill.stage-validation{background:var(--circuit-wash); color:#0f5c3a; border-color:var(--circuit);}
+.stage-pill.stage-opportunity{background:var(--blueprint-wash); color:var(--blueprint-deep); border-color:var(--blueprint);}
+.arrow{font-family:var(--font-mono); font-size:13px; color:var(--ink-faint);}
+.project-card:hover .arrow{color:var(--blueprint);}
+
+.empty-state{
+  grid-column:1/-1; text-align:center; padding:60px 20px; color:var(--ink-soft);
+  border:1px dashed var(--line);
+}
+.empty-state strong{display:block; font-family:var(--font-display); font-size:18px; color:var(--ink); margin-bottom:6px;}
+
+/* ---------- builders ---------- */
+.builder-grid{
+  display:grid; grid-template-columns:repeat(4,1fr); gap:16px;
+}
+@media (max-width:920px){ .builder-grid{grid-template-columns:repeat(2,1fr);} }
+@media (max-width:560px){ .builder-grid{grid-template-columns:1fr;} }
+.builder-card{
+  background:var(--card); border:1px solid var(--line); padding:18px; cursor:pointer;
+  transition:border-color .15s ease, transform .15s ease;
+}
+.builder-card:hover{border-color:var(--ink); transform:translateY(-2px);}
+.builder-avatar{
+  width:38px; height:38px; border:1.5px solid var(--ink); display:flex; align-items:center; justify-content:center;
+  font-family:var(--font-mono); font-size:13px; font-weight:600;
+}
+.builder-card .b-name{font-family:var(--font-display); font-weight:600; font-size:16px; margin-top:12px;}
+.builder-card .b-type{font-family:var(--font-mono); font-size:10.5px; color:var(--blueprint); text-transform:uppercase; letter-spacing:0.06em; margin-top:2px;}
+.builder-card .b-line{font-size:13px; color:var(--ink-soft); margin-top:10px;}
+.b-areas{display:flex; flex-wrap:wrap; gap:6px; margin-top:12px;}
+.b-areas span{font-family:var(--font-mono); font-size:10px; text-transform:uppercase; color:var(--ink-soft); border:1px solid var(--line); padding:3px 6px;}
+
+/* ---------- opportunity ---------- */
+.opportunity-section{background:var(--ink); color:var(--paper);}
+.opportunity-section .eyebrow{color:var(--amber);}
+.opportunity-section .eyebrow::before{background:var(--amber);}
+.opportunity-section .block-head h2{color:var(--paper);}
+.opportunity-section .block-head .sub{color:rgba(237,238,230,0.68);}
+.opp-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+@media (max-width:920px){ .opp-grid{grid-template-columns:repeat(2,1fr);} }
+@media (max-width:620px){ .opp-grid{grid-template-columns:1fr;} }
+.opp-card{
+  border:1px solid rgba(237,238,230,0.22); padding:20px; background:rgba(237,238,230,0.03);
+}
+.opp-tag{
+  font-family:var(--font-mono); font-size:9.5px; letter-spacing:0.1em; text-transform:uppercase;
+  color:var(--amber); border:1px solid var(--amber); padding:3px 7px; display:inline-block;
+}
+.opp-card h4{font-size:18px; margin-top:14px; color:var(--paper);}
+.opp-card p{font-size:13px; color:rgba(237,238,230,0.65); margin-top:8px;}
+.opp-disclaimer{
+  margin-top:32px; padding:18px 20px; border:1px dashed rgba(237,238,230,0.3);
+  font-size:13px; color:rgba(237,238,230,0.75); font-family:var(--font-mono); line-height:1.6;
+}
+
+/* ---------- institutional ---------- */
+.inst-flow{display:flex; gap:0; margin-top:36px; flex-wrap:wrap;}
+.inst-step{flex:1; min-width:150px; padding:18px 16px 18px 0; position:relative;}
+.inst-step:not(:last-child)::after{
+  content:"→"; position:absolute; right:-2px; top:16px; color:var(--ink-faint); font-family:var(--font-mono);
+}
+@media (max-width:880px){ .inst-step:not(:last-child)::after{display:none;} .inst-flow{flex-direction:column;} }
+.inst-step .n{font-family:var(--font-mono); font-size:11px; color:var(--blueprint);}
+.inst-step h4{font-size:15.5px; margin-top:8px;}
+.inst-step p{font-size:12.5px; color:var(--ink-soft); margin-top:6px;}
+.inst-note{
+  margin-top:28px; font-size:13px; color:var(--ink-soft); border-left:2px solid var(--blueprint); padding-left:14px;
+}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line); padding:44px 0 32px;}
+.footer-row{display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:20px;}
+footer .fmark{font-family:var(--font-display); font-weight:700; font-size:15px;}
+footer .fnote{font-family:var(--font-mono); font-size:11.5px; color:var(--ink-faint); margin-top:6px; max-width:44ch; line-height:1.7;}
+footer .fcredit{font-family:var(--font-mono); font-size:11.5px; color:var(--ink-soft); text-align:right;}
+
+/* ---------- overlay / modal shell ---------- */
+.overlay{
+  position:fixed; inset:0; background:rgba(20,23,26,0.55);
+  display:none; align-items:flex-start; justify-content:center;
+  padding:40px 20px; z-index:200; overflow-y:auto;
+}
+.overlay.open{display:flex;}
+.modal{
+  background:var(--paper); width:100%; max-width:760px; margin-top:20px;
+  border:1px solid var(--ink); position:relative; animation:modalIn .18s ease;
+}
+@keyframes modalIn{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);}}
+.modal-close{
+  position:absolute; top:16px; right:16px; width:32px; height:32px; border:1px solid var(--ink);
+  background:var(--paper); cursor:pointer; font-family:var(--font-mono); font-size:14px;
+}
+.modal-close:hover{background:var(--ink); color:var(--paper);}
+
+/* project profile */
+.pf-head{padding:32px 60px 24px 32px; border-bottom:1px solid var(--line); background:var(--card);}
+.pf-head .cat-tag{font-family:var(--font-mono); font-size:10px; letter-spacing:0.08em; text-transform:uppercase; color:var(--blueprint); border:1px solid var(--blueprint); padding:3px 7px;}
+.pf-head h2{font-size:30px; margin-top:14px;}
+.pf-head .type{font-family:var(--font-mono); font-size:12.5px; color:var(--ink-faint); margin-top:4px;}
+.pf-body{padding:28px 32px 8px;}
+.pf-section{margin-bottom:28px;}
+.pf-section .lbl{font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--blueprint); margin-bottom:8px;}
+.pf-section p{font-size:14.5px; color:var(--ink-soft); margin:0;}
+.pf-grid2{display:grid; grid-template-columns:1fr 1fr; gap:24px;}
+@media (max-width:560px){ .pf-grid2{grid-template-columns:1fr;} }
+
+.stage-rail{display:flex; align-items:center; gap:2px; margin-top:10px;}
+.rail-node{display:flex; flex-direction:column; align-items:center; flex:1; position:relative;}
+.rail-node .dot{width:12px; height:12px; border-radius:50%; border:2px solid var(--line); background:var(--card); z-index:2;}
+.rail-node.done .dot{background:var(--blueprint); border-color:var(--blueprint);}
+.rail-node.current .dot{background:var(--amber); border-color:var(--amber); box-shadow:0 0 0 4px var(--amber-wash);}
+.rail-node .lbl2{font-family:var(--font-mono); font-size:9px; text-transform:uppercase; color:var(--ink-faint); margin-top:6px; text-align:center;}
+.rail-node.done .lbl2, .rail-node.current .lbl2{color:var(--ink);}
+.rail-line{
+  position:absolute; top:5px; left:-50%; width:100%; height:2px; background:var(--line); z-index:1;
+}
+.rail-node.done .rail-line{background:var(--blueprint);}
+.rail-node:first-child .rail-line{display:none;}
+
+.timeline{list-style:none; margin:0; padding:0;}
+.timeline li{display:flex; gap:16px; padding:10px 0; border-bottom:1px solid var(--line-soft);}
+.timeline li:last-child{border-bottom:none;}
+.timeline .t-date{font-family:var(--font-mono); font-size:11px; color:var(--blueprint); min-width:90px;}
+.timeline .t-event{font-size:13.5px; color:var(--ink);}
+.timeline li.next .t-date, .timeline li.next .t-event{color:var(--ink-faint); font-style:italic;}
+
+.builder-chip{
+  display:inline-flex; align-items:center; gap:8px; border:1px solid var(--line); padding:6px 10px; margin:4px 6px 4px 0;
+  font-size:13px; cursor:pointer;
+}
+.builder-chip:hover{border-color:var(--ink);}
+.builder-chip .mini-av{width:20px; height:20px; border:1px solid var(--ink); font-family:var(--font-mono); font-size:9px; display:flex; align-items:center; justify-content:center;}
+
+/* builder profile modal */
+.bp-head{padding:32px; border-bottom:1px solid var(--line); background:var(--card);}
+.bp-head .b-type{font-family:var(--font-mono); font-size:11px; color:var(--blueprint); text-transform:uppercase; letter-spacing:0.06em;}
+.bp-head h2{font-size:26px; margin-top:10px;}
+.bp-body{padding:28px 32px;}
+.bp-projects{display:flex; flex-direction:column; gap:10px; margin-top:8px;}
+.bp-proj-row{display:flex; justify-content:space-between; align-items:center; border:1px solid var(--line); padding:12px 14px; cursor:pointer;}
+.bp-proj-row:hover{border-color:var(--ink);}
+
+/* ---------- guided start flow ---------- */
+.flow-modal{max-width:560px;}
+.flow-body{padding:44px 40px 36px;}
+.flow-step .eyebrow{margin-bottom:16px;}
+.flow-step h3{font-size:24px; margin-bottom:22px;}
+.flow-progress{display:flex; gap:5px; margin-bottom:26px;}
+.flow-progress span{height:3px; flex:1; background:var(--line-soft);}
+.flow-progress span.active{background:var(--blueprint);}
+.flow-options{display:flex; flex-direction:column; gap:10px;}
+.flow-opt{
+  text-align:left; border:1px solid var(--line); background:var(--card); padding:14px 16px;
+  cursor:pointer; font-family:var(--font-body); font-size:14.5px; color:var(--ink);
+  display:flex; justify-content:space-between; align-items:center; transition:border-color .15s ease, background .15s ease;
+}
+.flow-opt:hover{border-color:var(--blueprint); background:var(--blueprint-wash);}
+.flow-opt .code{font-family:var(--font-mono); font-size:11px; color:var(--ink-faint);}
+.flow-text-input{
+  width:100%; font-family:var(--font-body); font-size:15px; padding:14px; border:1px solid var(--line);
+  background:#fff; margin-bottom:18px;
+}
+.flow-footer-actions{display:flex; justify-content:space-between; margin-top:24px;}
+.flow-final{text-align:center;}
+.flow-final .big-check{
+  width:56px; height:56px; border:2px solid var(--circuit); color:var(--circuit); border-radius:50%;
+  display:flex; align-items:center; justify-content:center; margin:0 auto 20px; font-size:24px;
+}
+.flow-final h3{font-size:26px;}
+.flow-final .summary{
+  margin-top:18px; padding:16px; border:1px solid var(--line); background:var(--card); text-align:left;
+  font-family:var(--font-mono); font-size:12.5px; color:var(--ink-soft); line-height:2;
+}
+.flow-final .summary b{color:var(--ink); font-weight:600;}
+.flow-final .fine{font-size:12px; color:var(--ink-faint); margin-top:18px;}
+
+/* utility */
+.hidden{display:none !important;}
+</style>
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="nav-inner">
+    <div class="brandmark" data-scroll="top">
+      <span class="top">HILLWOODS NEWS ECOSYSTEM</span>
+      <span class="main">Student <span>Innovation</span></span>
+    </div>
+    <nav class="primary-links">
+      <a href="#directory" data-scroll="directory">Builds</a>
+      <a href="#builders" data-scroll="builders">Builders</a>
+      <a href="#discovery" data-scroll="directory">Discover</a>
+      <a href="#opportunities" data-scroll="opportunities">Opportunities</a>
+      <a href="#about" data-scroll="about">About</a>
+    </nav>
+    <div class="nav-cta">
+      <button class="btn accent" id="navStartBtn">Start a Build</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="grid-field"></div>
+  <div class="wrap">
+    <div class="hero-kicker eyebrow">HILLWOODS STUDENT INNOVATION</div>
+    <h1>STUDENTS ARE<br><em>BUILDING.</em></h1>
+    <p class="hero-sub">A living ecosystem for student-built projects, research, products and early-stage ventures — from the first idea to the moment it's ready to be seen.</p>
+    <div class="hero-actions">
+      <button class="btn primary" data-scroll="directory">Explore Builds</button>
+      <button class="btn ghost" data-scroll="builders">Meet the Builders</button>
+      <button class="btn ghost" id="heroStartBtn">Start a Project</button>
+    </div>
+  </div>
+  <div class="hero-panel">
+    <div class="spec-card tick-corners">
+      <div class="spec-row">
+        <span class="label">Live Build</span>
+        <span class="id">P-014</span>
+      </div>
+      <h4>HydroSense</h4>
+      <p>A low-cost sensor network tracking water quality across the school's local stream network.</p>
+      <div class="mini-rail">
+        <div class="seg on"></div><div class="seg on"></div><div class="seg on"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ECOSYSTEM STRIP -->
+<div class="eco-strip">
+  <div class="wrap">
+    <div class="eco-tile" data-filter-cat="all" data-scroll="directory">
+      <div class="num">01</div>
+      <div class="name">Projects</div>
+      <div class="desc">Everything currently being built</div>
+    </div>
+    <div class="eco-tile" data-scroll="builders">
+      <div class="num">02</div>
+      <div class="name">Builders</div>
+      <div class="desc">The people behind the work</div>
+    </div>
+    <div class="eco-tile" data-filter-cat="Science" data-scroll="directory">
+      <div class="num">03</div>
+      <div class="name">Research</div>
+      <div class="desc">Questions being investigated</div>
+    </div>
+    <div class="eco-tile" data-filter-cat="Technology" data-scroll="directory">
+      <div class="num">04</div>
+      <div class="name">Products</div>
+      <div class="desc">Tools built to be used</div>
+    </div>
+    <div class="eco-tile" data-filter-cat="Student Brand" data-scroll="directory">
+      <div class="num">05</div>
+      <div class="name">Student Brands</div>
+      <div class="desc">Creative identities in motion</div>
+    </div>
+    <div class="eco-tile" data-filter-cat="Early Venture" data-scroll="directory">
+      <div class="num">06</div>
+      <div class="name">Early Ventures</div>
+      <div class="desc">Work exploring its own future</div>
+    </div>
+  </div>
+</div>
+
+<!-- BUILD DIRECTORY -->
+<section class="block" id="directory">
+  <div class="wrap">
+    <div class="block-head">
+      <div>
+        <div class="eyebrow">Explore Builds</div>
+        <h2 style="margin-top:10px;">What students are building right now</h2>
+        <p class="sub">Demo projects across the ecosystem — every one at a different stage, moving at its own pace.</p>
+      </div>
+    </div>
+
+    <div class="filter-bar" id="discovery">
+      <div class="filter-group">
+        <label for="fCategory">What's being built</label>
+        <select id="fCategory">
+          <option value="all">All categories</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="fStage">Stage</label>
+        <select id="fStage">
+          <option value="all">All stages</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="fSearch">Search</label>
+        <input type="text" id="fSearch" placeholder="Search builds…">
+      </div>
+      <button class="filter-reset" id="fReset">Clear filters</button>
+      <div class="filter-count" id="fCount">— builds</div>
+    </div>
+
+    <div class="build-grid" id="buildGrid"></div>
+  </div>
+</section>
+
+<!-- BUILDERS -->
+<section class="block" id="builders" style="background:var(--paper-dim); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="block-head">
+      <div>
+        <div class="eyebrow">Meet the Builders</div>
+        <h2 style="margin-top:10px;">The people behind the work</h2>
+        <p class="sub">Demo builder identities — not achievement profiles. Just what they're building, and where their interests sit.</p>
+      </div>
+    </div>
+    <div class="builder-grid" id="builderGrid"></div>
+  </div>
+</section>
+
+<!-- OPPORTUNITY LAYER -->
+<section class="block opportunity-section" id="opportunities">
+  <div class="wrap">
+    <div class="block-head">
+      <div>
+        <div class="eyebrow">Future Possibility</div>
+        <h2 style="margin-top:10px;">Where student work could travel next</h2>
+        <p class="sub">Ideas can become projects. Projects can become products. Products can become initiatives. Some initiatives may, in time, become something more. None of this is promised — but the ecosystem is built to make it possible.</p>
+      </div>
+    </div>
+    <div class="opp-grid" id="oppGrid"></div>
+    <div class="opp-disclaimer">
+      These are demo cards only. No funding, investment, mentorship or commercial partnership is offered, implied or guaranteed anywhere in this prototype. Any future visibility or connection would be subject to review through Hillwoods' own institutional process.
+    </div>
+  </div>
+</section>
+
+<!-- INSTITUTIONAL VISIBILITY -->
+<section class="block" id="about">
+  <div class="wrap">
+    <div class="eyebrow">Looking Further Out</div>
+    <h2 style="margin-top:10px; max-width:20ch;">From the school community to the wider world</h2>
+    <p class="sub" style="margin-top:12px;">A long-term direction for the ecosystem — not a feature that exists yet. Over time, strong student work may be considered for greater visibility beyond Hillwoods.</p>
+    <div class="inst-flow">
+      <div class="inst-step">
+        <div class="n">01</div>
+        <h4>Documentation</h4>
+        <p>A project's story and progress are recorded properly, not just remembered.</p>
+      </div>
+      <div class="inst-step">
+        <div class="n">02</div>
+        <h4>Recognition</h4>
+        <p>Strong work is acknowledged within the school community first.</p>
+      </div>
+      <div class="inst-step">
+        <div class="n">03</div>
+        <h4>Public visibility</h4>
+        <p>Selected projects may be shown to an audience beyond the school gates.</p>
+      </div>
+      <div class="inst-step">
+        <div class="n">04</div>
+        <h4>PR support</h4>
+        <p>Help telling the story clearly to people who've never seen the project before.</p>
+      </div>
+      <div class="inst-step">
+        <div class="n">05</div>
+        <h4>Networking</h4>
+        <p>Possible conversations with people and organisations outside the school.</p>
+      </div>
+    </div>
+    <p class="inst-note">Every step above is a future direction, not a current guarantee. Any progression through it would go through Hillwoods' appropriate review process, on a case-by-case basis.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap footer-row">
+    <div>
+      <div class="fmark">HILLWOODS NEWS ECOSYSTEM</div>
+      <div class="fnote">Hillwoods Student Innovation — a conceptual future prototype. Not a funding platform, investment platform, social network or business support service. All projects, builders and figures shown are demo data.</div>
+    </div>
+    <div class="fcredit">Prototype by Lavyansh Garg</div>
+  </div>
+</footer>
+
+<!-- PROJECT PROFILE MODAL -->
+<div class="overlay" id="projectOverlay">
+  <div class="modal" id="projectModal">
+    <button class="modal-close" id="projectClose">✕</button>
+    <div class="pf-head">
+      <span class="cat-tag" id="pfCat"></span>
+      <h2 id="pfName"></h2>
+      <div class="type" id="pfType"></div>
+    </div>
+    <div class="pf-body">
+      <div class="pf-section">
+        <div class="lbl">Where it stands</div>
+        <div class="stage-rail" id="pfRail"></div>
+      </div>
+      <div class="pf-section">
+        <div class="lbl">Why this exists</div>
+        <p id="pfStory"></p>
+      </div>
+      <div class="pf-grid2">
+        <div class="pf-section">
+          <div class="lbl">The problem</div>
+          <p id="pfProblem"></p>
+        </div>
+        <div class="pf-section">
+          <div class="lbl">What's being built</div>
+          <p id="pfBuilding"></p>
+        </div>
+      </div>
+      <div class="pf-section">
+        <div class="lbl">Who's building it</div>
+        <div id="pfBuilders"></div>
+      </div>
+      <div class="pf-grid2">
+        <div class="pf-section">
+          <div class="lbl">Current progress</div>
+          <p id="pfProgress"></p>
+        </div>
+        <div class="pf-section">
+          <div class="lbl">Next milestone</div>
+          <p id="pfMilestone"></p>
+        </div>
+      </div>
+      <div class="pf-section">
+        <div class="lbl">Timeline</div>
+        <ul class="timeline" id="pfTimeline"></ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BUILDER PROFILE MODAL -->
+<div class="overlay" id="builderOverlay">
+  <div class="modal" id="builderModal" style="max-width:560px;">
+    <button class="modal-close" id="builderClose">✕</button>
+    <div class="bp-head">
+      <div class="b-type" id="bpType"></div>
+      <h2 id="bpName"></h2>
+      <p class="b-line" id="bpLine" style="margin-top:10px; color:var(--ink-soft); font-size:14px;"></p>
+    </div>
+    <div class="bp-body">
+      <div class="pf-section">
+        <div class="lbl">Areas of interest</div>
+        <div class="b-areas" id="bpAreas"></div>
+      </div>
+      <div class="pf-section">
+        <div class="lbl">Current projects</div>
+        <div class="bp-projects" id="bpProjects"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- START A BUILD GUIDED FLOW -->
+<div class="overlay" id="flowOverlay">
+  <div class="modal flow-modal" id="flowModal">
+    <button class="modal-close" id="flowClose">✕</button>
+    <div class="flow-body">
+      <div class="flow-progress">
+        <span class="active" data-p="1"></span><span data-p="2"></span><span data-p="3"></span><span data-p="4"></span>
+      </div>
+
+      <div class="flow-step" id="step1">
+        <div class="eyebrow">Start Your Build — Step 1 of 3</div>
+        <h3>What are you building?</h3>
+        <input type="text" class="flow-text-input" id="flowWhat" placeholder="A one-line description of your idea">
+        <div class="flow-footer-actions">
+          <span></span>
+          <button class="btn primary" id="toStep2">Continue</button>
+        </div>
+      </div>
+
+      <div class="flow-step hidden" id="step2">
+        <div class="eyebrow">Start Your Build — Step 2 of 3</div>
+        <h3>Which direction is closest?</h3>
+        <div class="flow-options" id="directionOptions">
+          <button class="flow-opt" data-val="A product"><span>A product</span><span class="code">01</span></button>
+          <button class="flow-opt" data-val="A research project"><span>A research project</span><span class="code">02</span></button>
+          <button class="flow-opt" data-val="A technology idea"><span>A technology idea</span><span class="code">03</span></button>
+          <button class="flow-opt" data-val="A social initiative"><span>A social initiative</span><span class="code">04</span></button>
+          <button class="flow-opt" data-val="A student brand"><span>A student brand</span><span class="code">05</span></button>
+          <button class="flow-opt" data-val="Something else"><span>Something else</span><span class="code">06</span></button>
+        </div>
+      </div>
+
+      <div class="flow-step hidden" id="step3">
+        <div class="eyebrow">Start Your Build — Step 3 of 3</div>
+        <h3>What stage are you at?</h3>
+        <div class="flow-options" id="stageOptions">
+          <button class="flow-opt" data-val="Just an idea"><span>Just an idea</span><span class="code">IDEA</span></button>
+          <button class="flow-opt" data-val="I am exploring it"><span>I am exploring it</span><span class="code">PROJECT</span></button>
+          <button class="flow-opt" data-val="I am building"><span>I am building</span><span class="code">PROTOTYPE</span></button>
+          <button class="flow-opt" data-val="I have something to show"><span>I have something to show</span><span class="code">SHOWCASE</span></button>
+        </div>
+      </div>
+
+      <div class="flow-step hidden flow-final" id="step4">
+        <div class="big-check">✓</div>
+        <h3>YOU HAVE A STARTING POINT.</h3>
+        <p style="color:var(--ink-soft); font-size:14px; margin-top:8px;">This is a demo interaction — nothing has been submitted or saved.</p>
+        <div class="summary" id="flowSummary"></div>
+        <div class="flow-footer-actions" style="justify-content:center;">
+          <button class="btn ghost" id="flowRestart">Start over</button>
+        </div>
+        <p class="fine">In the full ecosystem, this is where a real build would enter the directory.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+
+/* ---------------- DEMO DATA ---------------- */
+
+const STAGES = ["IDEA","PROJECT","PROTOTYPE","VALIDATION","SHOWCASE","OPPORTUNITY"];
+
+const PROJECTS = [
+  {
+    id:"P-014", name:"HydroSense", category:"Science", type:"Water Monitoring Project",
+    tagline:"Sensors along the local stream network, reading water quality in real time.",
+    problem:"Nobody at school could say, with any confidence, whether the stream behind the sports field was getting cleaner or worse over time.",
+    building:"A network of low-cost sensors that log pH, turbidity and temperature, feeding into a shared dashboard the whole science block can read.",
+    story:"It started as a geography field trip question that nobody could answer on the spot. Three terms later, there's a working sensor and a spreadsheet nobody wants to stop updating.",
+    progress:"Two working sensor units installed. Data logging steadily for six weeks.",
+    milestone:"Calibrate a third unit and present first findings to the science department.",
+    track:["IDEA","PROJECT","PROTOTYPE","VALIDATION"],
+    stage:"VALIDATION",
+    builders:["B-02","B-07"],
+    timeline:[
+      {date:"MAR 2026", event:"Idea documented after a geography field trip"},
+      {date:"MAY 2026", event:"First prototype sensor assembled"},
+      {date:"JUN 2026", event:"Second unit installed, logging began"},
+      {date:"JUL 2026", event:"Data validation against manual readings", current:true},
+      {date:"NEXT", event:"Present findings to the science department", next:true}
+    ]
+  },
+  {
+    id:"P-021", name:"StudyFlow", category:"Education", type:"Student Learning Tool",
+    tagline:"One place to plan revision across every subject, instead of six different notebooks.",
+    problem:"Revision plans lived in notebooks, phone notes and memory — and none of them talked to each other when exams overlapped.",
+    building:"A lightweight planner that pulls every subject's topics into a single weekly view, with a simple way to mark what's actually been revised.",
+    story:"Students often struggle to organise revision across multiple subjects. This project explores a simpler way to bring everything into one place, without turning it into another app nobody opens.",
+    progress:"Working prototype in use by a small test group across two year groups.",
+    milestone:"Gather feedback from the test group and refine the weekly view.",
+    track:["IDEA","PROJECT","PROTOTYPE","VALIDATION","SHOWCASE"],
+    stage:"PROTOTYPE",
+    builders:["B-01"],
+    timeline:[
+      {date:"APR 2026", event:"Idea documented"},
+      {date:"MAY 2026", event:"First prototype started"},
+      {date:"JUN 2026", event:"Small test group onboarded"},
+      {date:"NEXT", event:"Collect feedback and refine layout", next:true}
+    ]
+  },
+  {
+    id:"P-009", name:"ReLoop", category:"Sustainability", type:"Student Sustainability Initiative",
+    tagline:"Turning the canteen's food waste into something the school garden can actually use.",
+    problem:"Food waste from the canteen was going straight into general bins, with no simple system to route it anywhere more useful.",
+    building:"A small composting loop between the canteen and the school garden, plus a weekly tracker of how much waste gets diverted.",
+    story:"A lunch-queue conversation about where leftover food actually goes turned into a standing Friday routine, and now a small but steady composting loop.",
+    progress:"Composting routine running weekly for one term. First garden bed fed entirely by canteen waste.",
+    milestone:"Document a full term of diversion numbers and pitch a second collection point.",
+    track:["IDEA","PROJECT","PROTOTYPE","VALIDATION","SHOWCASE"],
+    stage:"SHOWCASE",
+    builders:["B-05","B-02"],
+    timeline:[
+      {date:"FEB 2026", event:"Idea documented"},
+      {date:"MAR 2026", event:"First collection point set up"},
+      {date:"MAY 2026", event:"Weekly routine stabilised"},
+      {date:"JUL 2026", event:"First full term of data compiled", current:true},
+      {date:"NEXT", event:"Pitch for a second collection point", next:true}
+    ]
+  },
+  {
+    id:"P-033", name:"AccessKit", category:"Social Impact", type:"Accessibility Project",
+    tagline:"A walk-through audit of how easy the school building actually is to move around.",
+    problem:"Nobody had ever mapped, room by room, how accessible the school building really was for students who use mobility aids.",
+    building:"A floor-by-floor accessibility map, built from a physical walk-through, with clear notes on what works and what doesn't.",
+    story:"It began with one student asking a simple, direct question about a door that didn't open the way it should. The project exists to answer that question properly, and for every door after it.",
+    progress:"Ground floor and first floor fully mapped and reviewed.",
+    milestone:"Complete the second floor walk-through and compile the full building report.",
+    track:["IDEA","PROJECT","PROTOTYPE","VALIDATION"],
+    stage:"PROTOTYPE",
+    builders:["B-06"],
+    timeline:[
+      {date:"MAY 2026", event:"Idea documented"},
+      {date:"JUN 2026", event:"Ground floor walk-through completed"},
+      {date:"JUL 2026", event:"First floor walk-through completed"},
+      {date:"NEXT", event:"Second floor walk-through", next:true}
+    ]
+  },
+  {
+    id:"P-045", name:"Pixel & Paper", category:"Student Brand", type:"Student Creative Brand",
+    tagline:"A small print-and-design studio making zines, posters and prints for school events.",
+    problem:"Event posters and programme designs were being made last-minute, by whoever was free, with no consistent visual identity.",
+    building:"A working creative studio with its own name, style guide and small back catalogue of posters, zines and event prints.",
+    story:"Two students who kept getting asked to 'just quickly design something' decided to make it official, give it a name, and actually build a portfolio out of it.",
+    progress:"Six posters and one zine issue published. Style guide drafted internally.",
+    milestone:"Publish zine issue two and pitch the studio for the winter showcase materials.",
+    track:["IDEA","PROJECT","PROTOTYPE","SHOWCASE"],
+    stage:"SHOWCASE",
+    builders:["B-04"],
+    timeline:[
+      {date:"JAN 2026", event:"Idea documented"},
+      {date:"FEB 2026", event:"First poster commission"},
+      {date:"MAY 2026", event:"Zine issue one published"},
+      {date:"JUL 2026", event:"Studio style guide drafted", current:true},
+      {date:"NEXT", event:"Zine issue two and winter showcase pitch", next:true}
+    ]
+  },
+  {
+    id:"P-052", name:"Lab 17", category:"Science", type:"Student Research Project",
+    tagline:"Investigating whether a common houseplant can measurably improve classroom air quality.",
+    problem:"Claims about plants improving indoor air quality get repeated often, but nobody had actually tested it under normal classroom conditions.",
+    building:"A controlled small-scale experiment comparing air quality readings in two identical classrooms, one with plants and one without.",
+    story:"A throwaway comment in a biology lesson — 'does that actually do anything?' — turned into a proper, if small, experiment nobody expected to still be running a term later.",
+    progress:"Baseline readings collected. Plant classroom running for four weeks.",
+    milestone:"Complete eight weeks of readings and write up the comparison.",
+    track:["IDEA","PROJECT","PROTOTYPE","VALIDATION"],
+    stage:"PROJECT",
+    builders:["B-07"],
+    timeline:[
+      {date:"JUN 2026", event:"Idea documented"},
+      {date:"JUN 2026", event:"Baseline readings collected"},
+      {date:"JUL 2026", event:"Four weeks of comparison data logged", current:true},
+      {date:"NEXT", event:"Complete eight-week comparison and write-up", next:true}
+    ]
+  },
+  {
+    id:"P-060", name:"CircuitSense", category:"Technology", type:"Early Venture",
+    tagline:"A small kit that teaches basic circuits through a game instead of a worksheet.",
+    problem:"Younger students found circuit diagrams hard to connect to anything physical, and lost interest before the concept clicked.",
+    building:"A simple physical kit paired with a short game, letting a student build a circuit and immediately see what it powers.",
+    story:"Built after watching a younger sibling give up on a circuits worksheet in ten minutes flat. The question was whether the same idea could survive if it were something you could actually hold.",
+    progress:"Working kit tested with one small group of younger students. Early reactions positive.",
+    milestone:"Refine the kit's instructions and test with a second, larger group.",
+    track:["IDEA","PROJECT","PROTOTYPE","VALIDATION","SHOWCASE","OPPORTUNITY"],
+    stage:"VALIDATION",
+    builders:["B-03"],
+    timeline:[
+      {date:"MAR 2026", event:"Idea documented"},
+      {date:"APR 2026", event:"First prototype kit built"},
+      {date:"JUN 2026", event:"Tested with first small group"},
+      {date:"JUL 2026", event:"Instructions revised from feedback", current:true},
+      {date:"NEXT", event:"Test with a larger group", next:true}
+    ]
+  },
+  {
+    id:"P-071", name:"Fieldnotes", category:"Social Impact", type:"Research Project",
+    tagline:"Short interviews with local shopkeepers, building a small oral record of the high street.",
+    problem:"Long-running local shops were closing quietly, with no record of their history beyond memory.",
+    building:"A growing collection of short recorded interviews and photographs, organised into a simple local archive.",
+    story:"Started as a single interview for a history project, and kept going because the first shopkeeper asked, 'aren't you going to talk to the others too?'",
+    progress:"Seven interviews recorded and transcribed.",
+    milestone:"Reach fifteen interviews and organise the archive by decade.",
+    track:["IDEA","PROJECT","PROTOTYPE"],
+    stage:"PROJECT",
+    builders:["B-06","B-04"],
+    timeline:[
+      {date:"MAY 2026", event:"Idea documented"},
+      {date:"JUN 2026", event:"First interview recorded"},
+      {date:"JUL 2026", event:"Seven interviews completed", current:true},
+      {date:"NEXT", event:"Reach fifteen interviews", next:true}
+    ]
+  }
+];
+
+const BUILDERS = [
+  {id:"B-01", name:"Student Builder", type:"Student Builder", line:"Building tools that make everyday school life easier.", areas:["Education","Technology","Product Design"], projects:["P-021"]},
+  {id:"B-02", name:"Young Researcher", type:"Young Researcher", line:"Interested in small experiments that answer questions nobody's tested locally.", areas:["Science","Sustainability"], projects:["P-014","P-009"]},
+  {id:"B-03", name:"Founder — Demo Profile", type:"Founder — Demo Profile", line:"Turning a sibling's homework frustration into a working teaching kit.", areas:["Technology","Education"], projects:["P-060"]},
+  {id:"B-04", name:"Student Creator", type:"Student Creator", line:"Making sure school events look like someone actually designed them.", areas:["Design","Student Brand"], projects:["P-045","P-071"]},
+  {id:"B-05", name:"Project Team", type:"Project Team", line:"A small team turning canteen waste into something the garden can use.", areas:["Sustainability","Social Impact"], projects:["P-009"]},
+  {id:"B-06", name:"Young Researcher", type:"Young Researcher", line:"Mapping physical spaces and recording local history nobody else is writing down.", areas:["Social Impact","Research"], projects:["P-033","P-071"]},
+  {id:"B-07", name:"Student Builder", type:"Student Builder", line:"Testing small, unglamorous questions until there's a real answer.", areas:["Science","Research"], projects:["P-014","P-052"]}
+];
+
+const OPPORTUNITIES = [
+  {tag:"Demo Opportunity", title:"Research Showcase", desc:"A future termly event where research-track projects could present findings to the wider school."},
+  {tag:"Future Possibility", title:"Student Innovation Feature", desc:"Strong builds may, in time, be documented and featured within the Hillwoods News Ecosystem itself."},
+  {tag:"Demo Opportunity", title:"Project Collaboration", desc:"A way for builders working on related problems to find each other and combine effort."},
+  {tag:"Future Possibility", title:"Industry Conversation", desc:"Occasional conversations with people working in relevant fields outside school — not mentorship, just exposure."},
+  {tag:"Demo Opportunity", title:"PR & Visibility", desc:"Support telling a project's story clearly, for an audience that's never encountered it before."},
+  {tag:"Future Possibility", title:"Institutional Review", desc:"A formal path for a project to be considered for support beyond what exists today."}
+];
+
+/* ---------------- STATE ---------------- */
+let filters = {cat:"all", stage:"all", q:""};
+
+/* ---------------- RENDER: FILTER OPTIONS ---------------- */
+function initFilterOptions(){
+  const catSel = document.getElementById("fCategory");
+  const stageSel = document.getElementById("fStage");
+  const cats = [...new Set(PROJECTS.map(p=>p.category))].sort();
+  cats.forEach(c=>{
+    const o = document.createElement("option");
+    o.value = c; o.textContent = c;
+    catSel.appendChild(o);
+  });
+  STAGES.forEach(s=>{
+    const o = document.createElement("option");
+    o.value = s; o.textContent = s.charAt(0)+s.slice(1).toLowerCase();
+    stageSel.appendChild(o);
+  });
+}
+
+function stageClass(stage){
+  return "stage-"+stage.toLowerCase();
+}
+
+/* ---------------- RENDER: BUILD GRID ---------------- */
+function renderGrid(){
+  const grid = document.getElementById("buildGrid");
+  const q = filters.q.trim().toLowerCase();
+  const list = PROJECTS.filter(p=>{
+    if(filters.cat!=="all" && p.category!==filters.cat) return false;
+    if(filters.stage!=="all" && p.stage!==filters.stage) return false;
+    if(q && !(p.name.toLowerCase().includes(q) || p.tagline.toLowerCase().includes(q) || p.type.toLowerCase().includes(q))) return false;
+    return true;
+  });
+
+  document.getElementById("fCount").textContent = list.length + (list.length===1 ? " build" : " builds");
+
+  if(list.length===0){
+    grid.innerHTML = '<div class="empty-state"><strong>Nothing matches yet.</strong>Try a different category, stage or search term.</div>';
+    return;
+  }
+
+  grid.innerHTML = list.map(p=>`
+    <div class="project-card" data-id="${p.id}" tabindex="0" role="button" aria-label="Open ${p.name} project profile">
+      <div class="top-row">
+        <span class="cat-tag">${p.category}</span>
+        <span class="pid">${p.id}</span>
+      </div>
+      <h3>${p.name}</h3>
+      <div class="type">${p.type}</div>
+      <p class="tagline">${p.tagline}</p>
+      <div class="stage-line">
+        <span class="stage-pill ${stageClass(p.stage)}">${p.stage}</span>
+        <span class="arrow">Open profile →</span>
+      </div>
+    </div>
+  `).join("");
+
+  grid.querySelectorAll(".project-card").forEach(card=>{
+    card.addEventListener("click", ()=>openProject(card.dataset.id));
+    card.addEventListener("keydown", e=>{ if(e.key==="Enter") openProject(card.dataset.id); });
+  });
+}
+
+/* ---------------- RENDER: BUILDER GRID ---------------- */
+function initials(name){
+  return name.split(" ").filter(w=>w[0]===w[0].toUpperCase()).slice(0,2).map(w=>w[0]).join("");
+}
+
+function renderBuilders(){
+  const grid = document.getElementById("builderGrid");
+  grid.innerHTML = BUILDERS.map(b=>`
+    <div class="builder-card" data-id="${b.id}" tabindex="0" role="button" aria-label="Open ${b.name} builder profile">
+      <div class="builder-avatar">${initials(b.name)}</div>
+      <div class="b-name">${b.name}</div>
+      <div class="b-type">${b.type}</div>
+      <div class="b-line">${b.line}</div>
+      <div class="b-areas">${b.areas.map(a=>`<span>${a}</span>`).join("")}</div>
+    </div>
+  `).join("");
+
+  grid.querySelectorAll(".builder-card").forEach(card=>{
+    card.addEventListener("click", ()=>openBuilder(card.dataset.id));
+    card.addEventListener("keydown", e=>{ if(e.key==="Enter") openBuilder(card.dataset.id); });
+  });
+}
+
+/* ---------------- RENDER: OPPORTUNITIES ---------------- */
+function renderOpportunities(){
+  const grid = document.getElementById("oppGrid");
+  grid.innerHTML = OPPORTUNITIES.map(o=>`
+    <div class="opp-card">
+      <span class="opp-tag">${o.tag}</span>
+      <h4>${o.title}</h4>
+      <p>${o.desc}</p>
+    </div>
+  `).join("");
+}
+
+/* ---------------- PROJECT PROFILE MODAL ---------------- */
+function openProject(id){
+  const p = PROJECTS.find(x=>x.id===id);
+  if(!p) return;
+
+  document.getElementById("pfCat").textContent = p.category;
+  document.getElementById("pfName").textContent = p.name;
+  document.getElementById("pfType").textContent = p.type + " · " + p.id;
+  document.getElementById("pfStory").textContent = p.story;
+  document.getElementById("pfProblem").textContent = p.problem;
+  document.getElementById("pfBuilding").textContent = p.building;
+  document.getElementById("pfProgress").textContent = p.progress;
+  document.getElementById("pfMilestone").textContent = p.milestone;
+
+  // stage rail — only render the track relevant to this project
+  const rail = document.getElementById("pfRail");
+  rail.innerHTML = p.track.map((s,i)=>{
+    const idx = p.track.indexOf(p.stage);
+    let cls = "";
+    if(i < idx) cls = "done";
+    else if(i === idx) cls = "current";
+    return `<div class="rail-node ${cls}"><div class="rail-line"></div><div class="dot"></div><div class="lbl2">${s}</div></div>`;
+  }).join("");
+
+  // builders
+  const bWrap = document.getElementById("pfBuilders");
+  bWrap.innerHTML = p.builders.map(bid=>{
+    const b = BUILDERS.find(x=>x.id===bid);
+    if(!b) return "";
+    return `<span class="builder-chip" data-id="${b.id}"><span class="mini-av">${initials(b.name)}</span>${b.name}</span>`;
+  }).join("");
+  bWrap.querySelectorAll(".builder-chip").forEach(chip=>{
+    chip.addEventListener("click", ()=>{ closeProject(); openBuilder(chip.dataset.id); });
+  });
+
+  // timeline
+  const tl = document.getElementById("pfTimeline");
+  tl.innerHTML = p.timeline.map(t=>`
+    <li class="${t.next ? "next" : ""}">
+      <span class="t-date">${t.date}</span>
+      <span class="t-event">${t.event}</span>
+    </li>
+  `).join("");
+
+  document.getElementById("projectOverlay").classList.add("open");
+  document.getElementById("projectClose").focus();
+}
+function closeProject(){ document.getElementById("projectOverlay").classList.remove("open"); }
+
+/* ---------------- BUILDER PROFILE MODAL ---------------- */
+function openBuilder(id){
+  const b = BUILDERS.find(x=>x.id===id);
+  if(!b) return;
+  document.getElementById("bpType").textContent = b.type;
+  document.getElementById("bpName").textContent = b.name;
+  document.getElementById("bpLine").textContent = b.line;
+  document.getElementById("bpAreas").innerHTML = b.areas.map(a=>`<span>${a}</span>`).join("");
+
+  const pWrap = document.getElementById("bpProjects");
+  pWrap.innerHTML = b.projects.map(pid=>{
+    const p = PROJECTS.find(x=>x.id===pid);
+    if(!p) return "";
+    return `<div class="bp-proj-row" data-id="${p.id}">
+      <span>${p.name} <span style="color:var(--ink-faint); font-family:var(--font-mono); font-size:11px;">— ${p.type}</span></span>
+      <span class="stage-pill ${stageClass(p.stage)}">${p.stage}</span>
+    </div>`;
+  }).join("");
+  pWrap.querySelectorAll(".bp-proj-row").forEach(row=>{
+    row.addEventListener("click", ()=>{ closeBuilder(); openProject(row.dataset.id); });
+  });
+
+  document.getElementById("builderOverlay").classList.add("open");
+  document.getElementById("builderClose").focus();
+}
+function closeBuilder(){ document.getElementById("builderOverlay").classList.remove("open"); }
+
+/* ---------------- START A BUILD FLOW ---------------- */
+let flowState = {what:"", direction:"", stage:""};
+
+function resetFlow(){
+  flowState = {what:"", direction:"", stage:""};
+  document.getElementById("flowWhat").value = "";
+  showFlowStep(1);
+}
+
+function showFlowStep(n){
+  [1,2,3,4].forEach(i=>{
+    document.getElementById("step"+i).classList.toggle("hidden", i!==n);
+  });
+  document.querySelectorAll(".flow-progress span").forEach(s=>{
+    s.classList.toggle("active", parseInt(s.dataset.p) <= n);
+  });
+}
+
+function openFlow(){
+  resetFlow();
+  document.getElementById("flowOverlay").classList.add("open");
+}
+function closeFlow(){ document.getElementById("flowOverlay").classList.remove("open"); }
+
+function finishFlow(){
+  const summary = document.getElementById("flowSummary");
+  summary.innerHTML = `
+    <div><b>What:</b> ${flowState.what || "Not specified"}</div>
+    <div><b>Direction:</b> ${flowState.direction}</div>
+    <div><b>Stage:</b> ${flowState.stage}</div>
+  `;
+  showFlowStep(4);
+}
+
+/* ---------------- SCROLL / NAV ---------------- */
+function scrollToSection(name){
+  if(name==="top"){ window.scrollTo({top:0, behavior:"smooth"}); return; }
+  const el = document.getElementById(name);
+  if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+/* ---------------- INIT / EVENTS ---------------- */
+document.addEventListener("DOMContentLoaded", ()=>{
+  initFilterOptions();
+  renderGrid();
+  renderBuilders();
+  renderOpportunities();
+
+  document.getElementById("fCategory").addEventListener("change", e=>{ filters.cat = e.target.value; renderGrid(); });
+  document.getElementById("fStage").addEventListener("change", e=>{ filters.stage = e.target.value; renderGrid(); });
+  document.getElementById("fSearch").addEventListener("input", e=>{ filters.q = e.target.value; renderGrid(); });
+  document.getElementById("fReset").addEventListener("click", ()=>{
+    filters = {cat:"all", stage:"all", q:""};
+    document.getElementById("fCategory").value = "all";
+    document.getElementById("fStage").value = "all";
+    document.getElementById("fSearch").value = "";
+    renderGrid();
+  });
+
+  document.querySelectorAll("[data-scroll]").forEach(el=>{
+    el.addEventListener("click", ()=>{
+      const target = el.dataset.scroll;
+      if(el.dataset.filterCat){
+        filters.cat = el.dataset.filterCat;
+        document.getElementById("fCategory").value = el.dataset.filterCat === "all" ? "all" : el.dataset.filterCat;
+        renderGrid();
+      }
+      scrollToSection(target);
+    });
+  });
+
+  document.getElementById("projectClose").addEventListener("click", closeProject);
+  document.getElementById("projectOverlay").addEventListener("click", e=>{ if(e.target.id==="projectOverlay") closeProject(); });
+
+  document.getElementById("builderClose").addEventListener("click", closeBuilder);
+  document.getElementById("builderOverlay").addEventListener("click", e=>{ if(e.target.id==="builderOverlay") closeBuilder(); });
+
+  document.getElementById("navStartBtn").addEventListener("click", openFlow);
+  document.getElementById("heroStartBtn").addEventListener("click", openFlow);
+  document.getElementById("flowClose").addEventListener("click", closeFlow);
+  document.getElementById("flowOverlay").addEventListener("click", e=>{ if(e.target.id==="flowOverlay") closeFlow(); });
+  document.getElementById("flowRestart").addEventListener("click", resetFlow);
+
+  document.getElementById("toStep2").addEventListener("click", ()=>{
+    flowState.what = document.getElementById("flowWhat").value.trim();
+    showFlowStep(2);
+  });
+
+  document.querySelectorAll("#directionOptions .flow-opt").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      flowState.direction = btn.dataset.val;
+      showFlowStep(3);
+    });
+  });
+
+  document.querySelectorAll("#stageOptions .flow-opt").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      flowState.stage = btn.dataset.val;
+      finishFlow();
+    });
+  });
+
+  document.addEventListener("keydown", e=>{
+    if(e.key === "Escape"){
+      closeProject(); closeBuilder(); closeFlow();
+    }
+  });
+});
+
+})();
+</script>
+</body>
+</html>
